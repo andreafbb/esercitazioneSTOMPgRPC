@@ -1,0 +1,27 @@
+syntax = "proto3";
+package server;
+
+service Server {
+    rpc deposita(msg) returns (result) {}
+
+    rpc preleva(msg) returns (result) {}
+
+    rpc svuota(msg) returns (result) {}
+}
+
+message msg {
+    int32 id_articolo = 1;
+    string prodotto = 2;
+}
+
+/*
+Parto da una stringa poiché il tipo può cambiare
+durante l'esecuzione es:
+deposita -> 'deposited'
+preleva -> id prelevato
+svuota -> 'svuotato'
+*/
+
+message result {
+    string response = 1;
+}
